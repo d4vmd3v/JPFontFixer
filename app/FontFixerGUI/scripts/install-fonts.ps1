@@ -3,10 +3,10 @@ $fontDir = Resolve-Path $fontDir
 
 $windowsFontDir = "$env:WINDIR\Fonts"
 $regPath = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
+$installedFonts = Get-ItemProperty -Path $regPath -ErrorAction SilentlyContinue
 
 function Test-FontInstalled($name) {
-    $fonts = Get-ItemProperty -Path $regPath -ErrorAction SilentlyContinue
-    return $fonts -and ($fonts.PSObject.Properties.Name -contains $name)
+    return $installedFonts -and ($installedFonts.PSObject.Properties.Name -contains $name)
 }
 
 # REGULAR

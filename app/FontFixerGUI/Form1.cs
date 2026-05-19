@@ -11,11 +11,13 @@ namespace FontFixerGUI
 {
     public partial class Form1 : Form
     {
-        private Label statusLabel;
-        private TextBox logBox;
-        private Button installBtn;
-        private Button revertBtn;
-        private ComboBox langBox;
+        internal Label statusLabel;
+        internal TextBox logBox;
+        internal Button installBtn;
+        internal Button revertBtn;
+        internal ComboBox langBox;
+
+        internal IProcessRunner ProcessRunner { get; set; } = new DefaultProcessRunner();
 
         public Form1()
         {
@@ -114,7 +116,7 @@ namespace FontFixerGUI
             }
         }
 
-        private async Task RunScript(string scriptName)
+        internal async Task RunScript(string scriptName)
         {
             SetStatus("Running...");
             SetButtons(false);
@@ -143,12 +145,7 @@ namespace FontFixerGUI
                     CreateNoWindow = true
                 };
 
-                var process = Process.Start(psi);
-
-                string output = await process.StandardOutput.ReadToEndAsync();
-                string error = await process.StandardError.ReadToEndAsync();
-
-                process.WaitForExit();
+                var (output, error) = await ProcessRunner.RunAsync(psi);
 
                 if (!string.IsNullOrWhiteSpace(output))
                     Log(output);

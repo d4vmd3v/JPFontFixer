@@ -145,10 +145,18 @@ namespace FontFixerGUI
 
                 var process = Process.Start(psi);
 
+                if (process == null)
+                {
+                    SetStatus("Error ❌");
+                    Log("Failed to start process.");
+                    SetButtons(true);
+                    return;
+                }
+
                 string output = await process.StandardOutput.ReadToEndAsync();
                 string error = await process.StandardError.ReadToEndAsync();
 
-                process.WaitForExit();
+                await process.WaitForExitAsync();
 
                 if (!string.IsNullOrWhiteSpace(output))
                     Log(output);

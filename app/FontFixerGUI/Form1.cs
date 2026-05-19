@@ -135,7 +135,7 @@ namespace FontFixerGUI
 
                 var psi = new ProcessStartInfo
                 {
-                    FileName = "powershell",
+                    FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe"),
                     Arguments = $"-ExecutionPolicy Bypass -File \"{scriptPath}\"",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,

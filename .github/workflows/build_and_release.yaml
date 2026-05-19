@@ -1,0 +1,35 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/cache@v5.0.5
+      
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - run: dotnet restore
+
+    - run: dotnet build --configuration Release --no-restore
+
+    - run: dotnet publish --configuration Release --no-build --output ./publish
+
+    - run: Compress-Archive -Path ./publish/* -DestinationPath ./JPFontFixer-${{ github.ref_name }}.zip
+
+    - uses: softprops/action-gh-release@v2
+      with:
+        files: ./JPFontFixer-${{ github.ref_name }}.zip
+        tag_name: ${{ github.ref_name }}
+        generate_release_notes: true

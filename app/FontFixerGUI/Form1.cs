@@ -24,6 +24,7 @@ namespace FontFixerGUI
             Text = "JP Font Fixer v1.1";
             Width = 360;
             Height = 320;
+            Font = new Font("Segoe UI", 9F);
 
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -47,7 +48,7 @@ namespace FontFixerGUI
             installBtn = new Button()
             {
                 Text = "Install Fonts",
-                Width = 280,
+                Width = 300,
                 Top = 40,
                 Left = 20
             };
@@ -56,7 +57,7 @@ namespace FontFixerGUI
             revertBtn = new Button()
             {
                 Text = "Revert Fonts",
-                Width = 280,
+                Width = 300,
                 Top = 80,
                 Left = 20
             };
@@ -66,7 +67,9 @@ namespace FontFixerGUI
             {
                 Top = 120,
                 Left = 20,
-                Width = 140
+                Width = 140,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                AccessibleName = "Language Selection"
             };
 
             langBox.Items.AddRange(new[] { "English", "日本語" });
@@ -82,7 +85,8 @@ namespace FontFixerGUI
                 Height = 100,
                 Multiline = true,
                 ReadOnly = true,
-                ScrollBars = ScrollBars.Vertical
+                ScrollBars = ScrollBars.Vertical,
+                AccessibleName = "Activity Log"
             };
 
             // EVENTS
@@ -105,6 +109,8 @@ namespace FontFixerGUI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
+                installBtn.Enabled = false;
+                revertBtn.Enabled = false;
             }
         }
 

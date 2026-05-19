@@ -1,0 +1,3 @@
+## 2024-05-19 - WinForms Accessibility and Typography Learnings
+**Learning:** Programmatically created WinForms controls (like `ComboBox` and `TextBox`) lack accessible names by default when they don't have associated `<label>` controls in the UI layout. This makes them invisible/unfriendly to screen readers. Also, WinForms defaults to a legacy font (MS Sans Serif/Microsoft Sans Serif) rather than the modern system font ("Segoe UI"), making UIs look outdated right out of the box.
+**Action:** When manually initializing WinForms controls, explicitly set `AccessibleName` for elements without visible labels. Always initialize the base `Form.Font` to `new Font("Segoe UI", 9F)` or equivalent to ensure modern, legible typography cascades to all child controls.

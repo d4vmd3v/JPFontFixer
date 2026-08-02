@@ -1,3 +1,6 @@
+> [!NOTE]
+> This project is *temporarily* **on hold** while I make improvements and focus on other work. Please check back soon.
+
 [<u>**English**</u>](README.md) | [Japanese/日本語](README-ja.md)
 # JP Font Fixer
 

@@ -1,3 +1,6 @@
+> [!NOTE]
+> 現在、このプロジェクトは、改善作業や他の業務に注力するため、一時的に中断しています。また近いうちにご確認ください。
+
 [English](README.md) | [<u>**Japanese/日本語**</u>](README-ja.md)
 # JPフォント修正ツール（JP Font Fixer）
 

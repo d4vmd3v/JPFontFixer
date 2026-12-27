@@ -2,6 +2,9 @@
 
 # JP Font Fixer v2.0
 
+> [!WARNING]
+> Versions below **v2.0** (the legacy WinForms builds) are **deprecated** and should not be used. Please use **v2.0 or later** from the [Releases page](https://github.com/d4vmd3v/JPFontFixer/releases).
+
 A modern **WinUI 3** Windows utility that installs bundled Japanese fonts and replaces legacy Windows 3.1-era system fonts (`MS Gothic`, `MS UI Gothic`, `MS PGothic`, and optionally `MS Mincho` / `MS PMincho`).
 
 ### Why though?

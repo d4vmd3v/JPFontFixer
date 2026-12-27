@@ -2,6 +2,9 @@
 
 # JP Font Fixer v2.0
 
+> [!WARNING]
+> **v2.0 未満**（旧 WinForms 版）は**非推奨**のため使用しないでください。[Releases ページ](https://github.com/d4vmd3v/JPFontFixer/releases)から **v2.0 以降**をご利用ください。
+
 古い Windows 3.1 時代のシステムフォント（`MS Gothic`、`MS UI Gothic`、`MS PGothic`、および任意の `MS Mincho` / `MS PMincho`）を、同梱のモダンな日本語フォントに置き換える **WinUI 3** 製の Windows ユーティリティです。
 
 ### なぜ作ったの？

@@ -6,13 +6,261 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:JPFontFixer.WinUI"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    NavigationCacheMode="Required">
 
-    <!--
-        This is the main content area of your application.
-        Add your UI elements here — for example, controls, layouts, and data-bound views.
-        Use 'dotnet new winui-page' to create additional pages and navigate to them via
-        the Frame in MainWindow (RootFrame).
-    -->
-    <Grid />
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="20,16,20,20" Spacing="12">
+
+            <!-- Subtitle -->
+            <TextBlock
+                x:Name="SubtitleText"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Text="Replace legacy MS fonts with modern Japanese fonts"
+                TextWrapping="Wrap" />
+
+            <!-- Admin Warning -->
+            <InfoBar
+                x:Name="AdminWarningBar"
+                IsClosable="False"
+                IsOpen="False"
+                Severity="Warning" />
+
+            <!-- Status Card -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="6">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="StatusText"
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="Status: Idle" />
+
+                        <ProgressRing
+                            x:Name="BusyRing"
+                            Grid.Column="1"
+                            Width="18"
+                            Height="18"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="FontsStatusLabelText"
+                            Grid.Column="0"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="Selected fonts:" />
+                        <TextBlock
+                            x:Name="FontsStatusValueText"
+                            Grid.Column="1"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="Checking..." />
+                    </Grid>
+
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="SubstitutionsStatusLabelText"
+                            Grid.Column="0"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="Font substitutions:" />
+                        <TextBlock
+                            x:Name="SubstitutionsStatusValueText"
+                            Grid.Column="1"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="Checking..." />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Target Font Options -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="10">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="SansFontLabelText"
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="Sans target font" />
+
+                        <ComboBox
+                            x:Name="SansFontComboBox"
+                            Grid.Column="1"
+                            MinWidth="170"
+                            SelectionChanged="SansFontComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Noto Sans JP" />
+                            <ComboBoxItem Content="BIZ UDPGothic" />
+                        </ComboBox>
+                    </Grid>
+
+                    <CheckBox
+                        x:Name="IncludeSerifCheckBox"
+                        Checked="IncludeSerifCheckBox_Changed"
+                        Content="Also substitute MS Mincho / MS PMincho → Noto Serif JP"
+                        Unchecked="IncludeSerifCheckBox_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Actions -->
+            <StackPanel Spacing="8">
+                <Button
+                    x:Name="InstallButton"
+                    HorizontalAlignment="Stretch"
+                    Click="InstallButton_Click"
+                    Content="Install &amp; Apply Fonts"
+                    Style="{StaticResource AccentButtonStyle}" />
+
+                <Button
+                    x:Name="RevertButton"
+                    HorizontalAlignment="Stretch"
+                    Click="RevertButton_Click"
+                    Content="Revert Fonts" />
+
+                <CheckBox
+                    x:Name="UninstallFontsCheckBox"
+                    Checked="UninstallFontsCheckBox_Changed"
+                    Content="Also uninstall bundled font files"
+                    IsChecked="False"
+                    Unchecked="UninstallFontsCheckBox_Changed" />
+            </StackPanel>
+
+            <!-- Expert Mode Section (visible when toggled on in Settings) -->
+            <Border
+                x:Name="ExpertSection"
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Visibility="Collapsed">
+                <StackPanel Spacing="10">
+                    <TextBlock
+                        x:Name="ExpertTitleText"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="Expert Mode: Custom FontSubstitutes" />
+
+                    <InfoBar
+                        x:Name="ExpertWarningBar"
+                        IsClosable="False"
+                        IsOpen="True"
+                        Severity="Warning" />
+
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox
+                            x:Name="ExpertSourceBox"
+                            Grid.Column="0"
+                            PlaceholderText="Source font (e.g. MS Gothic)" />
+                        <TextBox
+                            x:Name="ExpertTargetBox"
+                            Grid.Column="1"
+                            PlaceholderText="Target font (e.g. BIZ UDPGothic)" />
+                        <Button
+                            x:Name="ExpertAddButton"
+                            Grid.Column="2"
+                            Click="ExpertAddButton_Click"
+                            Content="Set Mapping" />
+                    </Grid>
+
+                    <StackPanel x:Name="ExpertListPanel" Spacing="4" />
+                </StackPanel>
+            </Border>
+
+            <!-- Activity Log -->
+            <StackPanel Spacing="6">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        x:Name="LogLabelText"
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="Activity Log" />
+
+                    <Button
+                        x:Name="CopyLogButton"
+                        Grid.Column="1"
+                        Padding="10,4"
+                        Click="CopyLogButton_Click"
+                        FontSize="12">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon FontSize="12" Glyph="&#xE8C8;" />
+                            <TextBlock x:Name="CopyLogText" Text="Copy" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        x:Name="SaveLogButton"
+                        Grid.Column="2"
+                        Padding="10,4"
+                        Click="SaveLogButton_Click"
+                        FontSize="12">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon FontSize="12" Glyph="&#xE74E;" />
+                            <TextBlock x:Name="SaveLogText" Text="Save" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <TextBox
+                    x:Name="LogBox"
+                    Height="160"
+                    AcceptsReturn="True"
+                    AutomationProperties.Name="Activity Log"
+                    FontFamily="Consolas"
+                    FontSize="12"
+                    IsReadOnly="True"
+                    PlaceholderText="No activity yet"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    TextChanged="LogBox_TextChanged"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

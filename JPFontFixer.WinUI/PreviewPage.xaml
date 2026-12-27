@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="JPFontFixer.WinUI.PreviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:JPFontFixer.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="24,20,24,24" Spacing="14">
+
+            <StackPanel Spacing="2">
+                <TextBlock
+                    x:Name="TitleText"
+                    Style="{StaticResource TitleTextBlockStyle}"
+                    Text="Font Preview" />
+                <TextBlock
+                    x:Name="SubtitleText"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Compare legacy Windows fonts with modern replacements" />
+            </StackPanel>
+
+            <!-- Controls -->
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="SampleInput"
+                    Grid.Column="0"
+                    Header="Sample text"
+                    Text="日本語フォントの比較：あいうえお アイウエオ 漢字表示 0123 ABC"
+                    TextChanged="SampleInput_TextChanged" />
+
+                <StackPanel Grid.Column="1" MinWidth="120" VerticalAlignment="Bottom" Spacing="4">
+                    <TextBlock
+                        x:Name="SizeLabelText"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="Font size: 18px" />
+                    <Slider
+                        x:Name="SizeSlider"
+                        Maximum="32"
+                        Minimum="12"
+                        StepFrequency="1"
+                        Value="18"
+                        ValueChanged="SizeSlider_ValueChanged" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Sans Before -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        x:Name="BeforeLabelText"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="Before: MS Gothic" />
+                    <TextBlock
+                        x:Name="BeforeSampleText"
+                        FontFamily="MS Gothic"
+                        FontSize="18"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Sans After -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        x:Name="AfterLabelText"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="After: Noto Sans JP" />
+                    <TextBlock
+                        x:Name="AfterSampleText"
+                        FontSize="18"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Serif Before -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        x:Name="SerifBeforeLabelText"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="Before: MS Mincho" />
+                    <TextBlock
+                        x:Name="SerifBeforeSampleText"
+                        FontFamily="MS Mincho"
+                        FontSize="18"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Serif After -->
+            <Border
+                Padding="14,12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        x:Name="SerifAfterLabelText"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="After: Noto Serif JP" />
+                    <TextBlock
+                        x:Name="SerifAfterSampleText"
+                        FontSize="18"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

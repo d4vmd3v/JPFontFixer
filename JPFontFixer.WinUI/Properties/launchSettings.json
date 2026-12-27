@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "JPFontFixer.WinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "JPFontFixer.WinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
